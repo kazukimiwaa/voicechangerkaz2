@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Suara Cerita Indonesia</title>
+  <style>
+    :root{
+      --bg:#08101d; --panel:#111836; --panel2:#0d1430; --text:#eef2ff; --muted:#aab3d6;
+      --line:rgba(255,255,255,.10); --accent:#8b5cf6; --accent2:#22c55e; --shadow:0 18px 50px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(1000px 700px at 15% 0%, rgba(139,92,246,.22), transparent 50%),
+        radial-gradient(900px 600px at 90% 20%, rgba(34,197,94,.12), transparent 45%),
+        linear-gradient(180deg,#060a16,var(--bg)); color:var(--text);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:16px 12px 32px}
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;
+      padding:12px 14px;border:1px solid var(--line);background:rgba(10,14,30,.72);backdrop-filter:blur(14px);
+      border-radius:999px;box-shadow:var(--shadow)
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#ec4899)}
+    .toplinks{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .toplinks a{color:var(--muted);text-decoration:none;font-size:13px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+    .card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(17,24,54,.98),rgba(10,15,34,.96));box-shadow:var(--shadow);overflow:hidden}
+    .hero-main{padding:22px}
+    .hero-side{padding:16px;display:grid;gap:12px}
+    h1{margin:0 0 10px;font-size:clamp(30px,5vw,52px);line-height:1.05}
+    .subtitle{margin:0;color:var(--muted);line-height:1.7;font-size:clamp(15px,2vw,18px)}
+    .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .badge{padding:8px 12px;border-radius:999px;background:rgba(139,92,246,.13);border:1px solid rgba(139,92,246,.25);font-size:13px}
+    .badge.green{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.24)}
+    .mini{background:linear-gradient(180deg, rgba(26,33,71,.9), rgba(16,22,47,.92));border:1px solid var(--line);border-radius:18px;padding:14px}
+    .mini strong{display:block;margin-bottom:6px}
+    .mini p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .section{padding:18px}
+    .section h2{margin:0 0 10px;font-size:20px}
+    .note{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.6}
+    label{display:block;font-size:13px;color:#dbe4ff;margin:0 0 7px}
+    select,textarea,input[type="text"],input[type="range"],button{font:inherit}
+    textarea,select,input[type="text"]{width:100%;border:1px solid var(--line);background:#0b1229;color:var(--text);border-radius:18px;padding:16px 16px;outline:none;font-size:16px;min-height:54px}
+    textarea{min-height:240px;resize:vertical;line-height:1.7}
+    textarea:focus,select:focus,input[type="text"]:focus{border-color:rgba(139,92,246,.7);box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:700px){.row{grid-template-columns:1fr}}
+    .sl{display:grid;gap:7px}
+    input[type="range"]{width:100%}
+    .range-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+    .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    @media (max-width:700px){.actions{grid-template-columns:1fr}}
+    .btn{border:0;border-radius:18px;padding:16px 18px;cursor:pointer;font-weight:800;letter-spacing:.2px;min-height:56px;font-size:16px;touch-action:manipulation}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#ec4899);color:#fff}
+    .btn.secondary{background:#18204a;color:var(--text);border:1px solid var(--line)}
+    .btn.good{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
+    .btn.danger{background:#2a1020;color:#ffd6de;border:1px solid rgba(239,68,68,.35)}
+    .status{min-height:22px;color:#b7c1ea;font-size:13px;line-height:1.5}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1px solid var(--line);background:#1a2147;color:var(--text);padding:12px 14px;border-radius:999px;cursor:pointer;font-size:14px;min-height:46px}
+    .chip.active{background:linear-gradient(135deg, rgba(139,92,246,.4), rgba(236,72,153,.35));border-color:transparent}
+    .sample-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media (max-width:700px){.sample-list{grid-template-columns:1fr}}
+    .sample{text-align:left;padding:18px;border-radius:18px;border:1px solid var(--line);background:#0b1229;color:var(--text);cursor:pointer;min-height:92px;font-size:16px}
+    .sample b{display:block;margin-bottom:4px}
+    .sample span{color:var(--muted);font-size:13px;line-height:1.45}
+    .audioBox{display:grid;gap:10px;padding:14px;border-radius:18px;background:#0b1229;border:1px solid var(--line)}
+    audio{width:100%}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;color:#dbe4ff}
+    .preview{padding:14px;border-radius:18px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:var(--muted);line-height:1.6}
+    .footer{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}
+    a{color:#c4b5fd}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><div class="logo">🎙️</div><div>Suara Cerita Indonesia</div></div>
+      <div class="toplinks">
+        <a href="#generator">Generator</a>
+        <a href="#preset">Preset</a>
+        <a href="#cara">Cara Pakai</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="card hero-main">
+        <h1>Suara Indonesia yang lebih natural untuk cerita, dialog, dan short video.</h1>
+        <p class="subtitle">
+          Halaman ini pakai suara perangkat kalau ada, lalu otomatis pindah ke suara online yang lebih merdu kalau perangkat tidak punya voice yang cocok. Web Speech API memang hanya menampilkan suara yang tersedia di perangkat, sedangkan Puter.js menyediakan TTS langsung dari frontend tanpa backend atau API key. ([developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis?utm_source=chatgpt.com))
+        </p>
+        <div class="badge-row">
+          <span class="badge">Lebih besar untuk HP</span>
+          <span class="badge green">Fokus Indonesia</span>
+          <span class="badge">Ada fallback online</span>
+        </div>
+      </div>
+      <div class="card hero-side">
+        <div class="mini">
+          <strong>Kalau voice perangkat kosong</strong>
+          <p>Dropdown tetap akan berisi suara online cadangan, jadi halaman tidak mentok. Puter.js mendukung TTS dari frontend dan menampilkan contoh pemakaian `audio.play()` setelah `txt2speech()`. ([developer.puter.com](https://developer.puter.com/text-to-speech/))</p>
+        </div>
+        <div class="mini">
+          <strong>Suara yang disarankan</strong>
+          <p>Untuk hasil yang lebih lembut dan enak didengar, versi online memakai voice OpenAI seperti `nova`, `shimmer`, dan `alloy`. OpenAI juga mendukung bahasa Indonesia di TTS mereka. ([developers.openai.com](https://developers.openai.com/api/docs/guides/text-to-speech))</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="generator">
+      <div class="card section">
+        <h2>Generator</h2>
+        <p class="note">Pilih voice Indonesia kalau ada. Kalau tidak ada, pilih voice online cadangan agar tetap ada suara yang keluar.</p>
+        <div class="controls">
+          <div>
+            <label for="text">Teks</label>
+            <textarea id="text" placeholder="Tulis dialog atau narasi di sini...">H-hey... aku cuma mau bilang, terima kasih ya. Suaramu hari ini benar-benar bikin hati hangat.</textarea>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="voice">Voice</label>
+              <select id="voice"></select>
+            </div>
+            <div>
+              <label for="lang">Bahasa teks</label>
+              <select id="lang">
+                <option value="id-ID">Indonesia</option>
+                <option value="en-US">English</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sl">
+              <label for="rate">Kecepatan</label>
+              <input id="rate" type="range" min="0.75" max="1.2" step="0.01" value="0.98" />
+              <div class="range-meta"><span>Pelan</span><span id="rateVal">0.98</span><span>Cepat</span></div>
+            </div>
+            <div class="sl">
+              <label for="pitch">Nada suara</label>
+              <input id="pitch" type="range" min="0.7" max="1.5" step="0.01" value="1.18" />
+              <div class="range-meta"><span>Rendah</span><span id="pitchVal">1.18</span><span>Tinggi</span></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="sl">
+              <label for="volume">Volume</label>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1" />
+              <div class="range-meta"><span>Pelan</span><span id="volumeVal">100%</span><span>Keras</span></div>
+            </div>
+            <div>
+              <label for="name">Nama preset</label>
+              <input id="name" type="text" value="Narasi Imut ID" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn secondary" id="reloadVoices">Muat voice</button>
+            <button class="btn primary" id="speak">Putar suara</button>
+            <button class="btn good" id="save">Simpan preset</button>
+            <button class="btn secondary" id="sample">Contoh kalimat</button>
+            <button class="btn danger" id="stop">Stop</button>
+            <button class="btn secondary" id="clear">Hapus teks</button>
+          </div>
+
+          <div class="status" id="status">Siap.</div>
+          <div class="audioBox">
+            <div class="pill" id="voiceInfo">Voice: belum dipilih</div>
+            <audio id="audio" controls></audio>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section" id="preset">
+        <h2>Preset karakter Indonesia</h2>
+        <p class="note">Preset ini bukan meniru orang tertentu. Tujuannya hanya mengatur rasa suara supaya lebih indah, merdu, dan nyaman didengar.</p>
+        <div class="chips" id="chips">
+          <button class="chip active" data-preset="imut">Cewek imut</button>
+          <button class="chip" data-preset="lembut">Lembut</button>
+          <button class="chip" data-preset="ceria">Ceria</button>
+          <button class="chip" data-preset="tegas">Tegas</button>
+          <button class="chip" data-preset="cowok">Cowok santai</button>
+          <button class="chip" data-preset="story">Story mode</button>
+        </div>
+        <div style="height:12px"></div>
+        <div class="sample-list">
+          <button class="sample" data-text="H-hey... aku sebenarnya malu, tapi aku senang kamu datang hari ini."><b>Cewek imut</b><span>Nada manis dan agak malu.</span></button>
+          <button class="sample" data-text="Tenang aja, aku di sini. Pelan-pelan, semuanya pasti beres."><b>Lembut</b><span>Cocok buat narasi hangat.</span></button>
+          <button class="sample" data-text="Wah, serius? Itu keren banget sih! Aku jadi semangat lagi."><b>Ceria</b><span>Enak untuk short video.</span></button>
+          <button class="sample" data-text="Dengar baik-baik. Kita lanjutkan dengan langkah yang jelas dan rapi."><b>Tegas</b><span>Bagus untuk instruksi.</span></button>
+        </div>
+        <div style="height:10px"></div>
+        <div class="preview" id="preview">Tips: kalau voice perangkat tidak ada atau terlalu kaku, halaman otomatis memakai voice online cadangan yang lebih enak didengar.</div>
+      </div>
+    </div>
+
+    <div class="grid" id="cara">
+      <div class="card section">
+        <h2>Cara pakai</h2>
+        <p class="note">Upload file ini sebagai <b>index.html</b> ke GitHub Pages. Setelah halaman terbuka, tekan <b>Muat voice</b> lalu pilih voice yang kamu suka.</p>
+      </div>
+      <div class="card section">
+        <h2>Kalau suara masih kosong</h2>
+        <p class="note">Itu berarti voice lokal tidak tersedia di perangkat. Untuk kondisi itu, halaman ini sudah menyiapkan voice online cadangan dari Puter.js. ([developer.puter.com](https://developer.puter.com/text-to-speech/))</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      Dibuat untuk HP: tombol besar, input besar, dan dua jalur suara agar tetap ada output yang bagus. Web Speech API memberi daftar suara perangkat, sedangkan Puter.js bisa memanggil TTS dari frontend tanpa backend atau API key. ([developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis?utm_source=chatgpt.com))
+    </div>
+  </div>
+
+  <script src="https://js.puter.com/v2/"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const text = $("text");
+    const voiceSel = $("voice");
+    const langSel = $("lang");
+    const rate = $("rate");
+    const pitch = $("pitch");
+    const volume = $("volume");
+    const rateVal = $("rateVal");
+    const pitchVal = $("pitchVal");
+    const volumeVal = $("volumeVal");
+    const statusEl = $("status");
+    const chips = [...document.querySelectorAll('.chip')];
+    const audio = $("audio");
+    const voiceInfo = $("voiceInfo");
+    const preview = $("preview");
+
+    const FALLBACK_VOICES = [
+      { value: '__puter_nova__', label: 'Online • Nova • lembut' },
+      { value: '__puter_shimmer__', label: 'Online • Shimmer • merdu' },
+      { value: '__puter_alloy__', label: 'Online • Alloy • natural' },
+      { value: '__puter_coral__', label: 'Online • Coral • halus' },
+      { value: '__puter_sage__', label: 'Online • Sage • tenang' }
+    ];
+
+    let voices = [];
+    let onlineQueue = [];
+    let onlineIndex = 0;
+    let onlineAbort = false;
+
+    function setStatus(msg){ statusEl.textContent = msg; }
+    function save(){
+      localStorage.setItem('suara-cerita-id', JSON.stringify({
+        text: text.value, voice: voiceSel.value, lang: langSel.value,
+        rate: rate.value, pitch: pitch.value, volume: volume.value,
+        name: $("name").value
+      }));
+    }
+    function restore(){
+      try{
+        const s = JSON.parse(localStorage.getItem('suara-cerita-id') || 'null');
+        if(!s) return;
+        if(s.text) text.value = s.text;
+        if(s.lang) langSel.value = s.lang;
+        if(s.rate) rate.value = s.rate;
+        if(s.pitch) pitch.value = s.pitch;
+        if(s.volume) volume.value = s.volume;
+        if(s.name) $("name").value = s.name;
+        if(s.voice) voiceSel.value = s.voice;
+      }catch{}
+    }
+    function updateLabels(){
+      rateVal.textContent = Number(rate.value).toFixed(2);
+      pitchVal.textContent = Number(pitch.value).toFixed(2);
+      volumeVal.textContent = Math.round(Number(volume.value) * 100) + '%';
+    }
+    function setVoiceInfo(){
+      const opt = voiceSel.options[voiceSel.selectedIndex];
+      voiceInfo.textContent = opt ? `Voice: ${opt.textContent}` : 'Voice: belum dipilih';
+    }
+
+    function fillVoices(){
+      voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+      const prev = voiceSel.value;
+      voiceSel.innerHTML = '';
+
+      const fallbackGroup = document.createElement('optgroup');
+      fallbackGroup.label = 'Suara online cadangan';
+      FALLBACK_VOICES.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.value;
+        opt.textContent = v.label;
+        fallbackGroup.appendChild(opt);
+      });
+      voiceSel.appendChild(fallbackGroup);
+
+      const localGroup = document.createElement('optgroup');
+      localGroup.label = 'Suara perangkat';
+      const idVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('id'));
+      const list = idVoices.length ? idVoices : voices.filter(v => v.lang && v.lang !== 'ja-JP');
+      list.sort((a,b) => (a.name + a.lang).localeCompare(b.name + b.lang)).forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} — ${v.lang}${v.default ? ' (default)' : ''}`;
+        localGroup.appendChild(opt);
+      });
+      if(list.length) voiceSel.appendChild(localGroup);
+
+      if(prev && [...voiceSel.options].some(v => v.value === prev)) {
+        voiceSel.value = prev;
+      } else {
+        voiceSel.value = list.length ? (idVoices.find(v => v.lang === 'id-ID') || idVoices[0] || list[0]).name : '__puter_nova__';
+      }
+
+      setVoiceInfo();
+      setStatus(list.length ? `Voice perangkat: ${list.length}. Fallback online juga siap.` : 'Voice perangkat kosong. Fallback online siap dipakai.');
+      save();
+    }
+
+    function utterLocal(){
+      const content = text.value.trim();
+      if(!content){ setStatus('Teks masih kosong.'); return; }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(content);
+      const selected = voices.find(v => v.name === voiceSel.value);
+      if(selected) u.voice = selected;
+      u.lang = langSel.value;
+      u.rate = Number(rate.value);
+      u.pitch = Number(pitch.value);
+      u.volume = Number(volume.value);
+      u.onstart = () => setStatus('Sedang berbicara...');
+      u.onend = () => setStatus('Selesai.');
+      u.onerror = () => setStatus('Gagal memutar suara lokal. Coba voice online.');
+      speechSynthesis.speak(u);
+      save();
+    }
+
+    function buildOnlineConfig(){
+      switch(voiceSel.value){
+        case '__puter_shimmer__': return { provider:'openai', model:'gpt-4o-mini-tts', voice:'shimmer', response_format:'mp3', instructions:'Speak Indonesian in a soft, beautiful, calm, and captivating narration style.' };
+        case '__puter_alloy__': return { provider:'openai', model:'gpt-4o-mini-tts', voice:'alloy', response_format:'mp3', instructions:'Speak Indonesian naturally, warm, smooth, and pleasant.' };
+        case '__puter_coral__': return { provider:'openai', model:'gpt-4o-mini-tts', voice:'coral', response_format:'mp3', instructions:'Speak Indonesian with a gentle, sweet, story-like tone.' };
+        case '__puter_sage__': return { provider:'openai', model:'gpt-4o-mini-tts', voice:'sage', response_format:'mp3', instructions:'Speak Indonesian in a calm, clear, comforting tone.' };
+        case '__puter_nova__':
+        default: return { provider:'openai', model:'gpt-4o-mini-tts', voice:'nova', response_format:'mp3', instructions:'Speak Indonesian in a warm, soft, alluring, and highly natural storytelling tone.' };
+      }
+    }
+
+    function splitTextForTts(input, maxLen = 140){
+      const cleaned = input.replace(/\s+/g, ' ').trim();
+      if(!cleaned) return [];
+      const parts = cleaned.match(/[^.!?…]+[.!?…]?/g) || [cleaned];
+      const out = [];
+      let buf = '';
+      for(const part of parts){
+        const p = part.trim();
+        if(!p) continue;
+        if((buf + ' ' + p).trim().length <= maxLen){
+          buf = (buf ? buf + ' ' : '') + p;
+        }else{
+          if(buf) out.push(buf);
+          if(p.length <= maxLen){
+            buf = p;
+          }else{
+            for(let i = 0; i < p.length; i += maxLen) out.push(p.slice(i, i + maxLen));
+            buf = '';
+          }
+        }
+      }
+      if(buf) out.push(buf);
+      return out;
+    }
+
+    async function playOnline(){
+      const content = text.value.trim();
+      if(!content){ setStatus('Teks masih kosong.'); return; }
+      onlineAbort = true;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      onlineAbort = false;
+      onlineQueue = splitTextForTts(content, 220);
+      onlineIndex = 0;
+      const cfg = buildOnlineConfig();
+      setStatus('Mode online sedang memproses...');
+      try {
+        const joined = onlineQueue.join(' ');
+        const audioObj = await puter.ai.txt2speech(joined, {
+          provider: cfg.provider,
+          model: cfg.model,
+          voice: cfg.voice,
+          response_format: cfg.response_format,
+          instructions: cfg.instructions,
+          test_mode: false
+        });
+        if (onlineAbort) return;
+        audio.src = audioObj.src || audioObj.url || '';
+        if (!audio.src && audioObj.play) {
+          setStatus('Audio siap.');
+          await audioObj.play();
+        } else {
+          setStatus('Audio siap.');
+          await audio.play().catch(() => {});
+        }
+      } catch (err) {
+        console.error(err);
+        setStatus('Gagal memproses suara online. Coba lagi sebentar.');
+      }
+    }
+
+    function stopAll(){
+      onlineAbort = true;
+      onlineQueue = [];
+      onlineIndex = 0;
+      if(window.speechSynthesis) speechSynthesis.cancel();
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      setStatus('Dihentikan.');
+    }
+
+    function utter(){
+      const selected = voiceSel.value;
+      if(selected.startsWith('__puter_') || !voices.length){
+        playOnline();
+        return;
+      }
+      utterLocal();
+    }
+
+    function preset(kind){
+      chips.forEach(c => c.classList.toggle('active', c.dataset.preset === kind));
+      switch(kind){
+        case 'imut': rate.value=0.98; pitch.value=1.25; volume.value=1; break;
+        case 'lembut': rate.value=0.92; pitch.value=1.05; volume.value=1; break;
+        case 'ceria': rate.value=1.04; pitch.value=1.18; volume.value=1; break;
+        case 'tegas': rate.value=1.00; pitch.value=0.92; volume.value=1; break;
+        case 'cowok': rate.value=0.98; pitch.value=0.82; volume.value=1; break;
+        case 'story': rate.value=0.90; pitch.value=1.00; volume.value=1; break;
+      }
+      updateLabels();
+      save();
+      preview.innerHTML = `Preset <b>${kind}</b> dipilih. Tekan <b>Putar suara</b> untuk coba hasilnya.`;
+    }
+
+    $('reloadVoices').addEventListener('click', fillVoices);
+    $('speak').addEventListener('click', utter);
+    $('stop').addEventListener('click', stopAll);
+    $('save').addEventListener('click', () => { save(); setStatus(`Preset tersimpan: ${$('name').value || 'tanpa nama'}`); });
+    $('clear').addEventListener('click', () => { text.value=''; save(); setStatus('Teks dihapus.'); });
+    $('sample').addEventListener('click', () => {
+      text.value = 'H-hey... aku cuma mau bilang, terima kasih ya. Suaramu hari ini benar-benar bikin hati hangat.';
+      save(); setStatus('Contoh kalimat dimuat.');
+    });
+
+    [text, voiceSel, langSel, rate, pitch, volume, $('name')].forEach(el => {
+      el.addEventListener('input', () => { updateLabels(); setVoiceInfo(); save(); });
+      el.addEventListener('change', save);
+    });
+
+    chips.forEach(c => c.addEventListener('click', () => preset(c.dataset.preset)));
+
+    if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = fillVoices; }
+    restore();
+    updateLabels();
+    fillVoices();
+    setTimeout(fillVoices, 1200);
+  </script>
+</body>
+</html>
